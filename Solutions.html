@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Project Management System</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #e8edf2;
+  transition: all 0.3s ease;
+}
+
+/* Transparent on scroll */
+.navbar.scrolled {
+  background: transparent;
+  backdrop-filter: blur(8px);
+}
+
+/* Container */
+.nav-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #000;
+}
+
+.logo i {
+  font-size: 20px;
+}
+.logo a{
+    text-decoration: none;
+    color: black;
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 1.8rem;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+/* Active link */
+.nav-links .active {
+    text-decoration: underline;
+}
+/* Buttons */
+.nav-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-primary {
+  padding: 8px 16px;
+  border: none;
+  font-size: 1.8rem;
+  border-radius: 8px;
+  background: linear-gradient(to right, #4f7cff, #6ee7e7);
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-outline {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+.solutions {
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.solutions-container {
+  max-width:100%;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* Top text */
+.solutions-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.solutions-desc {
+  max-width: 100%;
+  font-size: 1.5rem;
+  color: #64748b;
+  margin-bottom: 40px;
+}
+
+/* Role */
+.solutions-role {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 24px;
+}
+
+/* Main heading */
+.solutions-heading {
+  font-size: 43px;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 16px;
+}
+
+.solutions-text {
+  max-width: 1200px;
+  font-size: 1.5rem;
+  color: #475569;
+  margin-bottom: 50px;
+}
+
+/* Cards */
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.solution-card {
+    width: 500px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 26px 24px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.solution-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+}
+
+/* Icons */
+.solution-card i {
+  font-size: 2rem;
+  color: #111;
+  margin-bottom: 14px;
+}
+
+/* Card text */
+.solution-card h5 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #111;
+}
+
+.solution-card p {
+  font-size: 1.5rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.footer {
+  background: #6fa0ff;
+  padding: 50px 0 30px;
+  color: #fff;
+}
+
+.footer-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+.footer-social {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-social a {
+  color: #fff;
+  font-size: 2rem;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-social a:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+/* Copyright */
+.footer-copy {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 2rem;
+  opacity: 0.9;
+}
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fa-solid fa-folder"></i>
+            <a href="Home.html"><span>TaskMaster Co</span></a>
+        </div>
+
+        <nav class="nav-links">
+            <a href="Home.html" class="active">Home</a>
+            <a href="Features.html">Features</a>
+            <a href="Solutions.html">Solutions</a>
+            <a href="Resources.html">Resources</a>
+            <a href="Pricing.html">Pricing</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="Get Started.html"><button class="btn-primary">Get Started</button></a>
+            <a href="Login.html"><button class="btn-outline">Login</button></a>
+        </div>
+    </div>
+</header>
+<section class="solutions">
+  <div class="solutions-container">
+
+    <h2 class="solutions-title">Solutions for every team</h2>
+    <p class="solutions-desc">
+      TaskMaster is designed to help teams of all sizes and industries achieve their goals.
+      Explore how our platform can transform your workflow and boost productivity.
+    </p>
+
+    <h4 class="solutions-role">Project Managers</h4>
+
+    <h3 class="solutions-heading">Streamline project management</h3>
+    <p class="solutions-text">
+      TaskMaster empowers project managers to plan, execute, and monitor projects with ease.
+      Our intuitive interface and powerful features ensure projects stay on track and within budget.
+    </p>
+
+    <div class="solutions-grid">
+
+      <div class="solution-card">
+        <i class="fa-solid fa-list-check"></i>
+        <h5>Task Management</h5>
+        <p>
+          Create, assign, and track tasks with detailed descriptions, deadlines, and dependencies.
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <i class="fa-regular fa-clock"></i>
+        <h5>Time Tracking</h5>
+        <p>
+          Monitor time spent on tasks and projects to optimize resource allocation and improve efficiency.
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <i class="fa-solid fa-users"></i>
+        <h5>Team Collaboration</h5>
+        <p>
+          Foster seamless communication and collaboration among team members with built-in messaging and file sharing.
+        </p>
+      </div>
+
+    </div>
+
+    <h4 class="solutions-role">Software Teams</h4>
+
+    <h3 class="solutions-heading">Accelerate software development</h3>
+    <p class="solutions-text">
+        TaskMaster provides software teams with the tools they need to manage sprits,
+        track bugs, and collaborate on code. Our platform integrate with popular development tools to streamline 
+        your workflow
+    </p>
+
+    <div class="solutions-grid">
+
+      <div class="solution-card">
+        <i class="fa-solid fa-rotate"></i>
+        <h5>Agile Sprints</h5>
+        <p>
+            Plan and mange sprints with customizable workflows,backlog management, and progress tracking.
+        </p>
+      </div>
+
+      <div class="solution-card">
+       <i class="fa-solid fa-bug"></i>
+        <h5>Bug Tracking</h5>
+        <p>
+            Identity,prioritize,and resolve bugs efficienty with detailed issue tracking and assignment features.       </p>
+      </div>
+
+      <div class="solution-card">
+        <i class="fa-solid fa-code-branch"></i>
+        <h5>Code Integration</h5>
+        <p>
+            Integrate with version control systems like Git to link commits to tasks and track progress.
+        </p>
+      </div>
+
+    </div>
+
+    <h4 class="solutions-role">Marketing Teams</h4>
+
+    <h3 class="solutions-heading">Optimize marketing campaigns</h3>
+    <p class="solutions-text">
+        TaskMaster helps marketing teams plan,execute, and analyze campaigns effectively.Our 
+        platform provides tools for content tools for content management,scheduling, and performance tracking.
+    </p>
+
+    <div class="solutions-grid">
+
+      <div class="solution-card">
+        <i class="fa-solid fa-bullhorn"></i>
+        <h5>Campaign Management</h5>
+        <p>
+            Manage all aspects of marketing campaigns, from planning to execution,with a centralized platform.
+        </p>
+      </div>
+
+      <div class="solution-card">
+       <i class="fa-solid fa-calendar-days"></i>
+        <h5>Content Calender</h5>
+        <p>Visualize and schedule content across different channels with an interactive calender</p>
+       </div>
+
+      <div class="solution-card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h5>Performance Analytics</h5>
+        <p>
+            Track campaign performance with detailed analytics and reporting to measure ROI and optimize future efforts.
+        </p>
+      </div>
+
+    </div>
+
+      <h4 class="solutions-role">HR & Operations</h4>
+
+    <h3 class="solutions-heading">Enhance HR and operational efficiency</h3>
+    <p class="solutions-text">
+        TaskMaster streamlines HR and operational process, from onboarding new employees to 
+        Managing internal projects.Our platform improves communication and collabrations across departments.
+    </p>
+
+    <div class="solutions-grid">
+
+      <div class="solution-card">
+        <i class="fa-solid fa-user-plus"></i>
+        <h5>Employee Onboarding</h5>
+        <p>
+            Create and manage onboarding checklist for new hires to ensure a smooth and efficient transition.    
+        </p>
+      </div>
+
+      <div class="solution-card">
+       <i class="fa-solid fa-folder-open"></i>
+        <h5>Document Management</h5>
+        <p>
+            Store and organize important documents securely with easy access and version control.
+        </p>
+       </div>
+
+      <div class="solution-card">
+        <i class="fa-solid fa-gears"></i>
+        <h5>Process Automation</h5>
+        <p>
+            Automate repetitive tasks and workflows to improve efficiency and reduce manual errors.    
+        </p>
+      </div>
+
+    </div>
+
+    <h4 class="solutions-role">Enterprise Organizations</h4>
+
+    <h3 class="solutions-heading">Scale your operations with confidence</h3>
+    <p class="solutions-text">
+        TaskMaster offers enterprise-grade features for large organizations, including enhanced
+        security,scalability, and global support.Our platform adapts to your evolving needs.  
+    </p>
+
+    <div class="solutions-grid">
+
+      <div class="solution-card">
+        <i class="fa-solid fa-user-shield"></i>
+        <h5>Security & Compliance</h5>
+        <p>
+            Ensure data security and compliance with indusrty standards, including encryption,access controls, and audit logs.    
+        </p>
+      </div>
+
+      <div class="solution-card">
+        <i class="fa-solid fa-diagram-project"></i> 
+        <h5>scalability</h5>
+        <p>
+            Scale your operations seamlessly with a platform designed to handle large  teams and complex projects.
+        </p>
+       </div>
+
+      <div class="solution-card">
+        <i class="fa-solid fa-globe"></i>
+        <h5>Global Support</h5>
+        <p>
+            receive dedicated support and assistance fro our global team,available in multiple languages and time zones.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-content">
+
+      <!-- Logo -->
+      <div class="footer-logo">
+        <i class="fa-solid fa-hourglass"></i>
+        <span>TaskMaster</span>
+      </div>
+
+      <!-- Center Links -->
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+    </div>
+
+    <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <!-- Copyright -->
+    <p class="footer-copy">
+      ©2024 TaskMaster. All rights reserved.
+    </p>
+
+  </div>
+</footer>
+
+<script>
+    const navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+
+</script>
+</body>
+</html>

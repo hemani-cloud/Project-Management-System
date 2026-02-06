@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Project Management System</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #e8edf2;
+  transition: all 0.3s ease;
+}
+
+/* Transparent on scroll */
+.navbar.scrolled {
+  background: transparent;
+  backdrop-filter: blur(8px);
+}
+
+/* Container */
+.nav-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #000;
+}
+
+.logo i {
+  font-size: 20px;
+}
+.logo a{
+    text-decoration: none;
+    color: black;
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 1.8rem;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+/* Active link */
+.nav-links .active {
+    text-decoration: underline;
+}
+/* Buttons */
+.nav-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-primary {
+  padding: 8px 16px;
+  border: none;
+  font-size: 1.8rem;
+  border-radius: 8px;
+  background: linear-gradient(to right, #4f7cff, #6ee7e7);
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-outline {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+.features {
+  padding: 80px 0;
+  background: #fff;
+}
+
+.features-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.features-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.features-subtitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: #111;
+}
+
+.features-desc {
+  max-width: 920px;
+  font-size: 1.5rem;
+  color: #555;
+  margin-bottom: 50px;
+}
+
+/* Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 26px;
+}
+
+/* Card */
+.feature-card {
+    width: 450px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+/* Icon */
+.feature-card i {
+  font-size: 2rem;
+  margin-bottom: 14px;
+  color: #111;
+}
+
+/* Title */
+.feature-card h4 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+/* Text */
+.feature-card p {
+  font-size: 1.5rem;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.footer {
+  background: #6fa0ff;
+  padding: 50px 0 30px;
+  color: #fff;
+}
+
+.footer-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+.footer-social {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-social a {
+  color: #fff;
+  font-size: 2rem;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-social a:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+/* Copyright */
+.footer-copy {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 2rem;
+  opacity: 0.9;
+}
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fa-solid fa-folder"></i>
+            <a href="Home.html"><span>TaskMaster Co</span></a>
+        </div>
+
+        <nav class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Features.html" class="active">Features</a>
+            <a href="Solutions.html">Solutions</a>
+            <a href="Resources.html">Resources</a>
+            <a href="Pricing.html">Pricing</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="Get Started.html"><button class="btn-primary">Get Started</button></a>
+            <a href="Login.html"><button class="btn-outline">Login</button></a>
+        </div>
+    </div>
+</header>
+<section class="features">
+  <div class="features-container">
+
+    <h2 class="features-title">
+      Powerful Features to Boost Your Team's Productivity
+    </h2>
+
+    <h3 class="features-subtitle">
+      All-in-One Project Management
+    </h3>
+
+    <p class="features-desc">
+      TaskMaster offers a comprehensive suite of features designed to streamline your workflow and enhance team collaboration.
+    </p>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <i class="fa-solid fa-list-check"></i>
+        <h4>Task & Subtask Management</h4>
+        <p>Organize projects with tasks and subtasks, ensuring clarity and efficient delegation.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-table-columns"></i>
+        <h4>Kanban Boards & List Views</h4>
+        <p>Visualize workflows with Kanban boards and manage tasks in a structured list view.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h4>Gantt Charts & Timelines</h4>
+        <p>Track project progress with interactive Gantt charts and timelines.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-users"></i>
+        <h4>Team Collaboration & Comments</h4>
+        <p>Foster seamless teamwork with built-in collaboration tools and real-time comments.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-paperclip"></i>
+        <h4>File Sharing</h4>
+        <p>Share files and documents effortlessly within your project workspace.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-regular fa-clock"></i>
+        <h4>Time Tracking</h4>
+        <p>Monitor time spent on tasks to improve efficiency and resource allocation.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-chart-pie"></i>
+        <h4>Reports & Analytics</h4>
+        <p>Gain insights with detailed reports and analytics on project performance.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-bell"></i>
+        <h4>Automation & Notifications</h4>
+        <p>Automate repetitive tasks and receive timely notifications.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-content">
+
+      <!-- Logo -->
+      <div class="footer-logo">
+        <i class="fa-solid fa-hourglass"></i>
+        <span>TaskMaster</span>
+      </div>
+
+      <!-- Center Links -->
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+    </div>
+
+    <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <!-- Copyright -->
+    <p class="footer-copy">
+      ©2024 TaskMaster. All rights reserved.
+    </p>
+
+  </div>
+</footer>
+
+<script>
+    const navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+
+</script>
+</body>
+</html>

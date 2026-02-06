@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Project Management System</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+}
+/* Topbar */
+.topbar {
+  height: 60px;
+  background: #eef1f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Left */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.left a{
+    text-decoration: none;
+    color: black;
+}
+.logo-icon {
+  font-size: 2rem;
+}
+
+.logo-text {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Right */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  width: 220px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1.5rem;
+  margin-left: 6px;
+}
+
+/* Icons */
+.icon {
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Profile */
+.profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+}
+
+/* Layout */
+.app {
+  display: flex;
+  font-size: 1.5rem;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #ffffff;
+  height: 100vh;
+  padding: 20px;
+  border-right: 1px solid #e5e7eb;
+}
+
+.logo {
+  margin-bottom: 30px;
+  font-size: 18px;
+}
+
+.menu li {
+  list-style: none;
+  padding: 20px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.menu a{
+  text-decoration: none;
+  color: black;
+}
+
+.menu li.active,
+.menu li:hover {
+ background: linear-gradient(90deg,#7dd3fc,#67e8f9);
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 30px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  font-size: 1.5rem;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  padding: 20px;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filters select {
+  padding: 8px 12px;
+  font-size: 1.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+/* Table */
+.table-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+table {
+  width: 100%;
+  font-size: 1.5rem;
+  
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px 10px;
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+ font-size: 1.5rem;
+  color: #6b7280;
+}
+
+.footer {
+  background: #6fa0ff;
+  padding: 50px 0 30px;
+  color: #fff;
+}
+
+.footer-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+.footer-social {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-social a {
+  color: #fff;
+  font-size: 2rem;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-social a:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+/* Copyright */
+.footer-copy {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 2rem;
+  opacity: 0.9;
+}
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="left">
+    <span class="logo-icon">📁</span>
+    <a href="Home.html"><span class="logo-text">TaskMaster Co</span></a>
+  </div>
+
+  <div class="right">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search">
+    </div>
+
+    <div class="icon">🔔</div>
+
+    <div class="profile">
+      <img src="Images/Depth 7, Frame 0.jpg" alt="Profile">
+    </div>
+  </div>
+</header>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">TaskMaster Co</h2>
+    <ul class="menu">
+      <a href="Dashboard.html"><li>Dashboard</li></a>
+      <a href="Projects.html"><li>Projects</li></a>
+      <a href="Tasks.html"><li class="active">Tasks</li></a>
+      <a href="Team.html"><li>Team</li></a>
+      <a href="Reports.html"><li>Reports</li></a>
+      <a href="Settings.html"><li>Settings</li></a>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Tasks</h1>
+      <button class="btn-primary">Add New Task</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <select>
+        <option>Project</option>
+      </select>
+      <select>
+        <option>Assignee</option>
+      </select>
+      <select>
+        <option>Due Date</option>
+      </select>
+      <select>
+        <option>Status</option>
+      </select>
+    </div>
+
+    <!-- Tasks Table -->
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Assignee</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Design landing page</td>
+            <td>Sophia Clark</td>
+            <td>2024-03-15</td>
+            <td class="high">High</td>
+            <td class="progress">In Progress</td>
+          </tr>
+          <tr>
+            <td>Develop authentication</td>
+            <td>Ethan Bennett</td>
+            <td>2024-03-20</td>
+            <td class="high">High</td>
+            <td class="todo">To Do</td>
+          </tr>
+          <tr>
+            <td>Write documentation</td>
+            <td>Olivia Harper</td>
+            <td>2024-03-25</td>
+            <td class="medium">Medium</td>
+            <td class="done">Completed</td>
+          </tr>
+          <tr>
+            <td>Test application</td>
+            <td>Liam Carter</td>
+            <td>2024-03-30</td>
+            <td class="medium">Medium</td>
+            <td class="progress">In Progress</td>
+          </tr>
+          <tr>
+            <td>Deploy to production</td>
+            <td>Ava Mitchell</td>
+            <td>2024-04-05</td>
+            <td class="low">Low</td>
+            <td class="todo">To Do</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-content">
+
+      <!-- Logo -->
+      <div class="footer-logo">
+        <i class="fa-solid fa-hourglass"></i>
+        <span>TaskMaster</span>
+      </div>
+
+      <!-- Center Links -->
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+    </div>
+
+    <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <!-- Copyright -->
+    <p class="footer-copy">
+      ©2024 TaskMaster. All rights reserved.
+    </p>
+
+  </div>
+</footer>
+</body>
+</html>

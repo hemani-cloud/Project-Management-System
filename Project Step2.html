@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Project Management System</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #e8edf2;
+  transition: all 0.3s ease;
+}
+
+/* Transparent on scroll */
+.navbar.scrolled {
+  background: transparent;
+  backdrop-filter: blur(8px);
+}
+
+/* Container */
+.nav-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #000;
+}
+
+.logo i {
+  font-size: 20px;
+}
+.logo a{
+    text-decoration: none;
+    color: black;
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 1.8rem;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+/* Active link */
+.nav-links .active {
+    text-decoration: underline;
+}
+/* Buttons */
+.nav-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-primary {
+  padding: 8px 16px;
+  border: none;
+  font-size: 1.8rem;
+  border-radius: 8px;
+  background: linear-gradient(to right, #4f7cff, #6ee7e7);
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-outline {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+.container {
+    margin-bottom: 50px;
+  width: 1200px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 2rem;
+}
+
+.step {
+  font-size: 1.5rem;
+  color: #64748b;
+  padding: 30px;
+  margin-bottom: 6px;
+}
+
+/* Progress bar */
+.progress {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 5px;
+  margin-bottom: 25px;
+}
+
+.progress .active {
+  display: block;
+  width: 66%;
+  height: 100%;
+  background: #111827;
+  border-radius: 5px;
+}
+
+/* Form */
+h3 {
+    font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1.5rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  margin-bottom: 18px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 1.5rem;
+  margin-top: 25px;
+}
+
+.primary {
+  background: linear-gradient(90deg, #3b82f6, #67e8f9);
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #60a5fa;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.footer {
+  background: #6fa0ff;
+  padding: 50px 0 30px;
+  color: #fff;
+}
+
+.footer-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+.footer-social {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-social a {
+  color: #fff;
+  font-size: 2rem;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-social a:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+/* Copyright */
+.footer-copy {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 2rem;
+  opacity: 0.9;
+}
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fa-solid fa-folder"></i>
+            <a href="Home.html"><span>TaskMaster Co</span></a>
+        </div>
+
+        <nav class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Features.html">Features</a>
+            <a href="Solutions.html">Solutions</a>
+            <a href="Resources.html">Resources</a>
+            <a href="Pricing.html">Pricing</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="Get Started.html"><button class="btn-primary">Get Started</button></a>
+            <a href="Login.html"><button class="btn-outline">Login</button></a>
+        </div>
+    </div>
+</header>
+<div class="container">
+
+  <h1>Let’s Set Up Your Workspace</h1>
+
+  <p class="step">Step 2 of 3</p>
+  <div class="progress">
+    <span class="active"></span>
+  </div>
+
+  <h3>Invite team members</h3>
+
+  <!-- Member 1 -->
+  <label>Email</label>
+  <input type="email" placeholder="Enter email">
+
+  <label>Role</label>
+  <select>
+    <option>Select role</option>
+    <option>Admin</option>
+    <option>Project Manager</option>
+    <option>Team Member</option>
+  </select>
+
+  <!-- Member 2 -->
+  <label>Email</label>
+  <input type="email" placeholder="Enter email">
+
+  <label>Role</label>
+  <select>
+    <option>Select role</option>
+    <option>Admin</option>
+    <option>Project Manager</option>
+    <option>Team Member</option>
+  </select>
+
+  <!-- Member 3 -->
+  <label>Email</label>
+  <input type="email" placeholder="Enter email">
+
+  <label>Role</label>
+  <select>
+    <option>Select role</option>
+    <option>Admin</option>
+    <option>Project Manager</option>
+    <option>Team Member</option>
+  </select>
+
+  <div class="buttons">
+    <a href="Project Step3.html"><button class="secondary">Skip</button></a>
+    <a href="Dashboard.html"><button class="primary">Go to Dashboard</button></a>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-content">
+
+      <!-- Logo -->
+      <div class="footer-logo">
+        <i class="fa-solid fa-hourglass"></i>
+        <span>TaskMaster</span>
+      </div>
+
+      <!-- Center Links -->
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+    </div>
+
+    <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <!-- Copyright -->
+    <p class="footer-copy">
+      ©2024 TaskMaster. All rights reserved.
+    </p>
+
+  </div>
+</footer>
+
+<script>
+    const navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+
+</script>
+</body>
+</html>

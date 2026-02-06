@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Project Management System</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #e8edf2;
+  transition: all 0.3s ease;
+}
+
+/* Transparent on scroll */
+.navbar.scrolled {
+  background: transparent;
+  backdrop-filter: blur(8px);
+}
+
+/* Container */
+.nav-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #000;
+}
+
+.logo i {
+  font-size: 20px;
+}
+.logo a{
+    text-decoration: none;
+    color: black;
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 1.8rem;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+/* Active link */
+.nav-links .active {
+    text-decoration: underline;
+}
+/* Buttons */
+.nav-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-primary {
+  padding: 8px 16px;
+  border: none;
+  font-size: 1.8rem;
+  border-radius: 8px;
+  background: linear-gradient(to right, #4f7cff, #6ee7e7);
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-outline {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 2rem;
+  color: #6b7280;
+  margin-bottom: 30px;
+}
+
+.search-bar {
+  margin-bottom: 25px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  font-size: 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.tabs button {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tabs button:hover {
+  background-color: #f3f4f6;
+}
+
+h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card h3 {
+  padding: 16px 16px 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.card p {
+  padding: 0 16px 20px;
+  color: #6b7280;
+  font-size: 1.2rem;
+}
+
+.latest-blogs {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.latest-blogs h2 {
+  text-align: left;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.blog-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-5px);
+}
+
+.blog-card img {
+  width: 100%;
+  height: 300px;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.blog-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+}
+
+.blog-card p {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+.case-studies {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.case-studies h2 {
+  text-align: left;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.case-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px grey;
+  padding: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.case-card:hover {
+  transform: translateY(-5px);
+}
+
+.case-card img {
+  width: 100%;
+  height: 450px;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.case-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.case-card p {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+.guides {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.guides h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.guide-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  width: 350px;
+  background: #fff;
+  border: 1px solid black;
+  border-radius: 6px;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.icon {
+  font-size: 1.5rem;
+  color: black;
+}
+
+.video-tutorials {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.video-tutorials h2 {
+  text-align: left;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.video-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px grey;
+  padding: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+}
+
+.video-card img {
+  width: 100%;
+  height: 200px;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.video-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+}
+
+.video-card p {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.faq-section {
+  max-width: 100%;
+  margin: 60px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.faq-section h2 {
+  text-align: left;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+.faq {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 10px;
+}
+
+.faq input {
+  display: none;
+}
+
+.faq label {
+  display: block;
+  font-size: 1.2rem;
+  padding: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #f5f6fa;
+  position: relative;
+}
+
+.faq label::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  font-size: 1.2rem;
+}
+
+.faq input:checked + label::after {
+  content: "-";
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  font-size: 1.2rem;
+  transition: max-height 0.3s ease;
+  background: #ffffff;
+}
+
+.faq-content p {
+  padding: 15px;
+  margin: 0;
+  color: #555;
+}
+
+.faq input:checked ~ .faq-content {
+  max-height: 200px;
+}
+.footer {
+  background: #6fa0ff;
+  padding: 50px 0 30px;
+  color: #fff;
+}
+
+.footer-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+.footer-social {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-social a {
+  color: #fff;
+  font-size: 2rem;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-social a:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+/* Copyright */
+.footer-copy {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 2rem;
+  opacity: 0.9;
+}
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fa-solid fa-folder"></i>
+            <a href="Home.html"><span>TaskMaster Co</span></a>
+        </div>
+
+        <nav class="nav-links">
+            <a href="Home.html" class="active">Home</a>
+            <a href="Features.html">Features</a>
+            <a href="Solutions.html">Solutions</a>
+            <a href="Resources.html">Resources</a>
+            <a href="Pricing.html">Pricing</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="Get Started.html"><button class="btn-primary">Get Started</button></a>
+            <a href="Login.html"><button class="btn-outline">Login</button></a>
+        </div>
+    </div>
+</header>
+<div class="container">
+    <h1>Resources</h1>
+    <p class="subtitle">
+      Explore our comprehensive library of resources to help you get the most out of TaskMaster.
+    </p>
+
+    <div class="search-bar">
+      <input type="text" placeholder="🔍 Search  resources">
+    </div>
+
+    <div class="tabs">
+      <button>Blog</button>
+      <button>Case Studies</button>
+      <button>Guides & Documentation</button>
+      <button>Video Tutorials</button>
+      <button>FAQs</button>
+    </div>
+
+    <h2>Featured Resources</h2>
+
+    <div class="resources-grid">
+      <div class="card">
+        <img src="Images/de67a01eb15e3d6efe71b020fd38761fb7209494.png" alt="TaskMaster productivity">
+        <h3>Boost Your Productivity with TaskMaster</h3>
+        <p>Learn how to maximize your efficiency using TaskMaster's powerful tools.</p>
+      </div>
+
+      <div class="card">
+        <img src="Images/8535385d4096212832c74ce71e47773effb046c3.png" alt="Workflow improvement">
+        <h3>Streamline Your Workflow with Our Latest Features</h3>
+        <p>Discover the newest enhancements designed to make your work easier and more effective.</p>
+      </div>
+
+      <div class="card">
+        <img src="Images/469bc8555270fface2ddd35a43ab12b269206671.png" alt="Project management tips">
+        <h3>Mastering Project Management: Tips and Tricks</h3>
+        <p>Get expert advice on managing projects successfully with TaskMaster.</p>
+      </div>
+    </div>
+  </div>
+  <section class="latest-blogs">
+  <h2>Latest Blog Posts</h2>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <img src="Images/c14ce47afceb85c8cbb2e1c237b6de95788af9dc.png" alt="Team Collaboration">
+      <h3>5 Ways to Improve Team Collaboration</h3>
+      <p>Enhance your team's synergy and achieve better results with these proven strategies.</p>
+    </div>
+
+    <div class="blog-card">
+      <img src="Images/df95e1a10cb890941edfa4788554b158347aeef8.png" alt="Agile Project Management">
+      <h3>The Ultimate Guide to Agile Project Management</h3>
+      <p>Learn the principles of Agile and how to apply them to your projects for greater flexibility.</p>
+    </div>
+
+    <div class="blog-card">
+      <img src="Images/b42685c142174868bdef0bd7a766dbaba06b7d3b.png" alt="Project Deadlines">
+      <h3>How to Set Realistic Project Deadlines</h3>
+      <p>Avoid overcommitting and ensure timely project completion with these practical tips.</p>
+    </div>
+
+    <div class="blog-card">
+      <img src="Images/9292fbbf8fc70deec750a9bf9731cfe85815f559.png" alt="Project Management Tools">
+      <h3>Top 10 Project Management Tools for 2024</h3>
+      <p>Discover the best tools available to help you manage your projects more effectively.</p>
+    </div>
+  </div>
+</section>
+<section class="case-studies">
+  <h2>Case Studies</h2>
+  <div class="case-grid">
+    <div class="case-card">
+      <img src="Images/b47b368cd99d7895727f58a0372080e1f9aa780c.png" alt="Tech Startup">
+      <h3>Tech Startup Achieves 30% Efficiency Increase</h3>
+      <p>See how a tech startup transformed its project management and boosted efficiency.</p>
+    </div>
+
+    <div class="case-card">
+      <img src="Images/a1b6a601939ef0f578351c5340ad1c2af78ab6bc.png" alt="Marketing Agency">
+      <h3>Marketing Agency Doubles Project Throughput</h3>
+      <p>Learn how a marketing agency used TaskMaster to handle more projects without sacrificing quality.</p>
+    </div>
+
+    <div class="case-card">
+      <img src="Images/3d68d188f0ed2f427c8eefac52f04a757a475637.png" alt="Nonprofit Organization">
+      <h3>Nonprofit Streamlines Operations with TaskMaster</h3>
+      <p>Discover how a nonprofit organization improved its operational efficiency and impact.</p>
+    </div>
+  </div>
+</section>
+<section class="guides">
+  <h2>Guides & Documentation</h2>
+  <div class="guide-grid">
+    <a href="#" class="guide-btn">
+      <span class="icon">📄</span>
+      Getting Started with TaskMaster
+    </a>
+    <a href="#" class="guide-btn">
+      <span class="icon">📄</span>
+      Advanced Features Guide
+    </a>
+    <a href="#" class="guide-btn">
+      <span class="icon">📄</span>
+      API Documentation
+    </a>
+    <a href="#" class="guide-btn">
+      <span class="icon">📄</span>
+      Troubleshooting Common Issues
+    </a>
+  </div>
+</section>
+ <section class="video-tutorials">
+  <h2>Video Tutorials</h2>
+  <div class="video-grid">
+    <div class="video-card">
+      <img src="Images/8051a6f420986a6837d6444e9bbbb416d4b07bee.png" alt="Introduction to TaskMaster">
+      <h3>Introduction to TaskMaster</h3>
+      <p>Get a quick overview of TaskMaster's core features and benefits.</p>
+    </div>
+
+    <div class="video-card">
+      <img src="Images/1a50cc029fc446166b584a209f1b7e2484be5819.png" alt="Setting Up Your First Project">
+      <h3>Setting Up Your First Project</h3>
+      <p>Learn step-by-step how to create and configure your first project.</p>
+    </div>
+
+    <div class="video-card">
+      <img src="Images/dd893deb5f0dba79d5fb91d3093b7311f7fde26a.png" alt="Collaborating with Your Team">
+      <h3>Collaborating with Your Team</h3>
+      <p>Discover how to effectively communicate and work together with your team.</p>
+    </div>
+
+    <div class="video-card">
+      <img src="Images/41bd4bd35e78d1ca57c1a67af1c72eba4f804071.png" alt="Reporting and Analytics">
+      <h3>Reporting and Analytics</h3>
+      <p>Understand how to track progress and gain insights with TaskMaster's reporting tools.</p>
+    </div>
+  </div>
+</section>
+<section class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq">
+    <input type="checkbox" id="faq1">
+    <label for="faq1">How do I create a new project</label>
+    <div class="faq-content">
+      <p>
+        A Project Management System is a web-based application that helps teams plan, track, manage, and collaborate on projects efficiently from start to finish.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <input type="checkbox" id="faq2">
+    <label for="faq2">Can i invite members to my project?</label>
+    <div class="faq-content">
+      <p>
+        This system can be used by project managers, team members, administrators, and stakeholders to manage tasks, timelines, and project progress.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <input type="checkbox" id="faq3">
+    <label for="faq3">Is there a mobile app available?</label>
+    <div class="faq-content">
+      <p>
+        Yes, multiple users can collaborate on the same project, assign tasks, update progress, and communicate in real time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <!-- Logo -->
+      <div class="footer-logo">
+        <i class="fa-solid fa-hourglass"></i>
+        <span>TaskMaster</span>
+      </div>
+      <!-- Center Links -->
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <!-- Copyright -->
+    <p class="footer-copy">
+      ©2024 TaskMaster. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script>
+    const navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+
+</script>
+</body>
+</html>

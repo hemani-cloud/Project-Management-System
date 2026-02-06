@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Project Management System</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+}
+/* Topbar */
+.topbar {
+  height: 60px;
+  background: #eef1f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Left */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.left a{
+    text-decoration: none;
+    color: black;
+}
+.logo-icon {
+  font-size: 2rem;
+}
+
+.logo-text {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Right */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  width: 220px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1.5rem;
+  margin-left: 6px;
+}
+
+/* Icons */
+.icon {
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Profile */
+.profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.layout {
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 320px;
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 20px;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+  margin-bottom: 30px;
+  color: #2f80ed;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  padding: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  border-radius: 6px;
+}
+.sidebar a{
+  text-decoration: none;
+  color: black;
+}
+.sidebar ul li.active,
+.sidebar ul li:hover {
+   background: linear-gradient(90deg,#7dd3fc,#67e8f9);
+  
+}
+
+.help {
+  position: absolute;
+  bottom: 20px;
+  font-size: 1.5rem;
+  color: #777;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 30px;
+}
+.main h2{
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+.welcome {
+  color: #777;
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 20px;
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  width: 200px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+  margin-top: 10px;
+  font-size: 2rem;
+}
+
+/* Box */
+.box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+}
+
+table {
+  width: 100%;
+  font-size: 1.5rem;
+  border-collapse: collapse;
+}
+
+th {
+  background: #7ea6ff;
+  color: #fff;
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Activity */
+.activity li {
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+/* Approval */
+.approval-cards {
+    font-size: 1.2rem;
+  display: flex;
+  gap: 20px;
+}
+
+.approval-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  width: 280px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.approve {
+  background: #27ae60;
+  color: #fff;
+  border: none;
+  font-size: 1.5rem;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.reject {
+  background: #eb5757;
+  color: #fff;
+  font-size: 1.5rem;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+/* Admin */
+.admin-box {
+  background: #eaf1ff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 30px;
+  font-size: 1.5rem;
+}
+
+.admin-box button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #2f80ed;
+  color: #fff;
+  border: none;
+  font-size: 1.5rem;
+  border-radius: 6px;
+}
+.footer {
+  background: #6fa0ff;
+  padding: 50px 0 30px;
+  color: #fff;
+}
+
+.footer-container {
+  max-width: 100%;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+.footer-social {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-social a {
+  color: #fff;
+  font-size: 2rem;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-social a:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+/* Copyright */
+.footer-copy {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 2rem;
+  opacity: 0.9;
+}
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="left">
+    <span class="logo-icon">📁</span>
+    <a href="Home.html"><span class="logo-text">TaskMaster Co</span></a>
+  </div>
+
+  <div class="right">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search">
+    </div>
+
+    <div class="icon">🔔</div>
+
+    <div class="profile">
+      <img src="Images/Depth 7, Frame 0.jpg" alt="Profile">
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3 class="logo">ProjectFlow</h3>
+    <ul>
+      <a href="Dashboard.html"><li class="active">Dashboard</li></a>
+      <a href="Projects.html"><li>Projects</li></a>
+      <a href="Tasks.html"><li>Tasks</li></a>
+      <a href="Team.html"><li>Team</li></a>
+      <a href="Reports.html"><li>Reports</li></a>
+      <a href="Settings.html"><li>Settings</li></a>
+    </ul>
+    <span class="help">Help and Docs</span>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <h2>Dashboard</h2>
+    <p class="welcome">Welcome back, Sarah</p>
+
+    <!-- Overview Cards -->
+    <div class="cards">
+      <div class="card">
+        <p>Active Projects</p>
+        <h3>4</h3>
+      </div>
+      <div class="card">
+        <p>Tasks Completed</p>
+        <h3>28</h3>
+      </div>
+      <div class="card">
+        <p>Upcoming Deadlines</p>
+        <h3>3</h3>
+      </div>
+    </div>
+
+    <!-- Task Status -->
+    <div class="box">
+      <h4>Task Status</h4>
+      <table>
+        <tr>
+          <th>Status</th>
+          <th>Count</th>
+        </tr>
+        <tr>
+          <td>To Do</td>
+          <td>12</td>
+        </tr>
+        <tr>
+          <td>In Progress</td>
+          <td>8</td>
+        </tr>
+        <tr>
+          <td>Done</td>
+          <td>28</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="box">
+      <h4>Recent Activity</h4>
+      <ul class="activity">
+        <li>📌 Project Alpha: Design Review – 10:00 AM</li>
+        <li>💻 Project Beta: Development Phase – 2:00 PM</li>
+        <li>📞 Project Gamma: Client Meeting – 4:00 PM</li>
+      </ul>
+    </div>
+
+    <!-- Project Approval -->
+    <div class="approval">
+      <h4>Project Approval</h4>
+
+      <div class="approval-cards">
+        <div class="approval-card">
+          <h5>E-Commerce Website</h5>
+          <p>Submitted by Akash on Feb 12</p>
+          <div class="buttons">
+            <button class="approve">Approve</button>
+            <button class="reject">Reject</button>
+          </div>
+        </div>
+
+        <div class="approval-card">
+          <h5>E-Commerce Website</h5>
+          <p>Submitted by Akash on Feb 12</p>
+          <div class="buttons">
+            <button class="approve">Approve</button>
+            <button class="reject">Reject</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Access -->
+    <div class="admin-box">
+      <h4>Admin Access</h4>
+      <p>You have full administrative privilege. Manage users, projects and settings.</p>
+      <button>Manage Users</button>
+    </div>
+
+  </main>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-content">
+
+      <!-- Logo -->
+      <div class="footer-logo">
+        <i class="fa-solid fa-hourglass"></i>
+        <span>TaskMaster</span>
+      </div>
+
+      <!-- Center Links -->
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+    </div>
+
+    <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <!-- Copyright -->
+    <p class="footer-copy">
+      ©2024 TaskMaster. All rights reserved.
+    </p>
+
+  </div>
+</footer>
+</body>
+</html>
